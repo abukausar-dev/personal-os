@@ -143,6 +143,29 @@ Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client request
 - `PATCH /api/tasks/:id` → Body: `{ title?, completed?, bucket?, date?, timeLabel?, priority?, order? }` → `200 { success: true, message, data: TaskDTO }`
 - `DELETE /api/tasks/:id` → `200 { success: true, message, data: null }`
 
+### Time Blocks — This Week Calendar (`/api/time-blocks`) *(Protected: `requireAuth`)*
+- `TimeBlockDTO` shape:
+  ```ts
+  interface TimeBlockDTO {
+    id: string;
+    userId: string;
+    title: string;
+    date: string;            // YYYY-MM-DD
+    startMinutes: number;    // 0..1425 (e.g. 540 = 09:00)
+    durationMinutes: number; // 15..720 (startMinutes + durationMinutes <= 1440)
+    category: "deep-work" | "meeting" | "health" | "personal" | "admin";
+    color: "amber" | "blue" | "emerald" | "violet" | "rose";
+    completed: boolean;
+    taskId: string | null;
+    createdAt: string;
+    updatedAt: string;
+  }
+  ```
+- `GET /api/time-blocks?weekStart=YYYY-MM-DD` → `200 { success: true, data: { weekStart, weekEnd, blocks: TimeBlockDTO[] } }` *(defaults to current Monday UTC)*
+- `POST /api/time-blocks` → Body: `{ title, date, startMinutes, durationMinutes?, category?, color?, completed?, taskId? }` → `201 { success: true, message, data: TimeBlockDTO }`
+- `PATCH /api/time-blocks/:id` → Body: `{ title?, date?, startMinutes?, durationMinutes?, category?, color?, completed?, taskId? }` → `200 { success: true, message, data: TimeBlockDTO }`
+- `DELETE /api/time-blocks/:id` → `200 { success: true, message, data: null }`
+
 ---
 
 ## Planned Endpoints (To Be Updated Per Phase)

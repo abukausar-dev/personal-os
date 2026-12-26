@@ -20,7 +20,7 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 - [x] **2C**: `task` module (Today's Plan, The List)
 
 ## Phase 3 — Week, 2027 & Maps Backend Modules
-- [ ] **3A**: `timeBlock` module (`/week` drag-and-drop time blocks)
+- [x] **3A**: `timeBlock` module (`/week` drag-and-drop time blocks)
 - [ ] **3B**: `lifeWheel` module (`/2027` 8-axis life ratings)
 - [ ] **3C**: `mindMap` module (`/maps` React Flow nodes, edges, viewport)
 

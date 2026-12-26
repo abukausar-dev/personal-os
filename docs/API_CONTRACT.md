@@ -1,0 +1,93 @@
+# API Contract — Personal OS 2027
+
+Base URL (local): `http://localhost:5000/api`
+Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client requests.
+
+## Standard Response Envelopes
+
+### Success
+```json
+{
+  "success": true,
+  "message": "Optional message",
+  "data": {}
+}
+```
+
+### Error
+```json
+{
+  "success": false,
+  "message": "Human-readable error message",
+  "details": []
+}
+```
+
+---
+
+## Implemented Endpoints
+
+### Health
+- `GET /api/health` → `200 { status: "ok", message, timestamp }`
+
+### Auth (`/api/auth`)
+- `SafeUser` shape:
+  ```ts
+  interface SafeUserDTO {
+    id: string;
+    name: string;
+    email: string;
+    dailyGoals: {
+      waterCups: number;
+      sleepHours: number;
+      moveMinutes: number;
+      readingPages: number;
+    };
+    createdAt: string;
+    updatedAt: string;
+  }
+  ```
+- `POST /api/auth/register`
+  - Body: `{ name: string (2..80), email: string, password: string (8..128) }`
+  - Sets HTTP-only `token` cookie (7 days) → `201 { success: true, message, data: SafeUserDTO }`
+- `POST /api/auth/login`
+  - Body: `{ email: string, password: string }`
+  - Sets HTTP-only `token` cookie (7 days) → `200 { success: true, message, data: SafeUserDTO }`
+- `POST /api/auth/logout`
+  - Clears `token` cookie → `200 { success: true, message, data: null }`
+- `GET /api/auth/me` *(Protected: `requireAuth`)*
+  - Returns current user → `200 { success: true, data: SafeUserDTO }`
+
+### Daily Log (`/api/daily-log`)
+- `GET /api/daily-log?date=YYYY-MM-DD`
+  - Returns (or auto-creates) the daily log for the given date (defaults to today).
+  - Data shape:
+    ```ts
+    interface DailyLogDTO {
+      _id: string;
+      date: string;         // YYYY-MM-DD
+      waterCups: number;    // >= 0
+      sleepHours: number;   // 0..24
+      moveMinutes: number;  // >= 0
+      readingPages: number; // >= 0
+      energy: number;       // 1..5
+      oneLine: string;
+      createdAt: string;
+      updatedAt: string;
+    }
+    ```
+- `PATCH /api/daily-log?date=YYYY-MM-DD`
+  - Body: `Partial<Pick<DailyLogDTO, 'waterCups' | 'sleepHours' | 'moveMinutes' | 'readingPages' | 'energy' | 'oneLine'>>`
+  - Returns updated `DailyLogDTO`.
+
+---
+
+## Planned Endpoints (To Be Updated Per Phase)
+
+- **Phase 1 — Auth (`/api/auth`)**: `POST /register`, `POST /login`, `POST /logout`, `GET /me`
+- **Phase 2A — Heatmap**: `GET /api/daily-log/heatmap?year=2027`
+- **Phase 2B — Habits (`/api/habits`)**: `GET /`, `POST /`, `PATCH /:id`, `DELETE /:id`, `POST /:id/toggle`, `GET /streaks`
+- **Phase 2C — Tasks (`/api/tasks`)**: `GET /`, `POST /`, `PATCH /:id`, `DELETE /:id`, `PATCH /reorder`
+- **Phase 3A — Time Blocks (`/api/time-blocks`)**: `GET /?weekStart=YYYY-MM-DD`, `POST /`, `PATCH /:id`, `DELETE /:id`
+- **Phase 3B — Life Wheel (`/api/life-wheel`)**: `GET /?year=2027`, `PUT /?year=2027`
+- **Phase 3C — Mind Maps (`/api/mind-maps`)**: `GET /`, `POST /`, `GET /:id`, `PUT /:id`, `DELETE /:id`

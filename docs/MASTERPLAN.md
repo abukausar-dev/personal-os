@@ -31,7 +31,7 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 - [x] `src/lib/api.ts`, `src/types/`, `useAuthStore`, `(auth)/` pages, `(dashboard)/layout.tsx`
 
 ## Phase 5 — Frontend Views
-- [ ] **5A**: Today (`/`) — Trackers Bento (`ProgressRing`, Water, Sleep, Move, Reading, Energy, One Line)
+- [x] **5A**: Today (`/`) — Trackers Bento (`ProgressRing`, Water, Sleep, Move, Reading, Energy, Clear Your Head, One Line)
 - [ ] **5B**: Today (`/`) — Productivity Bento (Habits, Streaks, Today's Plan, The List, Clear Your Head)
 - [ ] **5C**: This Week (`/week`) — Drag-and-drop weekly time-blocking calendar
 - [ ] **5D**: 2027 (`/2027`) — Life Wheel radar chart + sliders + yearly contribution heatmap

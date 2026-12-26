@@ -35,7 +35,11 @@ export default function WeekPage() {
     return (
         <div className="space-y-6">
             {/* Header */}
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#111216] p-5 sm:flex-row sm:items-center">
+            <div className="relative flex flex-col justify-between gap-4 overflow-hidden rounded-2xl border border-white/10 bg-[#111216]/95 p-6 shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset,0_16px_40px_-20px_rgba(0,0,0,0.8)] sm:flex-row sm:items-center">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent"
+                />
                 <div>
                     <p className="text-xs font-medium uppercase tracking-widest text-blue-400">
                         Time-Blocking Calendar

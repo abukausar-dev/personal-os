@@ -32,6 +32,7 @@ export function ClearHeadCard({ value, onSave }: ClearHeadCardProps) {
         <BentoCard
             title="Clear Your Head"
             subtitle="Unfiltered brain dump scratchpad"
+            accent="blue"
             icon={<Brain className="h-4 w-4 text-blue-400" />}
             headerRight={
                 <span className="text-[11px] text-zinc-500">

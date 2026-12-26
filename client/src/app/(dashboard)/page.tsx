@@ -22,6 +22,13 @@ import {
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTodayStore } from "@/store/useTodayStore";
 
+function getGreeting(): string {
+    const hour = new Date().getHours();
+    if (hour < 12) return "Good morning";
+    if (hour < 18) return "Good afternoon";
+    return "Good evening";
+}
+
 export default function TodayPage() {
     const user = useAuthStore((state) => state.user);
     const {
@@ -59,6 +66,7 @@ export default function TodayPage() {
 
     const todayStr = getTodayDateString();
     const isToday = selectedDate === todayStr;
+    const firstName = user?.name.trim().split(/\s+/)[0] ?? "Builder";
 
     const handleSaveBrainDump = useCallback(
         (brainDump: string) => {
@@ -76,63 +84,77 @@ export default function TodayPage() {
 
     return (
         <div className="space-y-6">
-            {/* Command Center Header */}
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#111216] p-5 sm:flex-row sm:items-center">
-                <div>
-                    <div className="flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-amber-400" />
-                        <p className="text-xs font-medium uppercase tracking-widest text-amber-400">
-                            {isToday ? "Today" : selectedDate}
+            {/* Command Center Hero Header */}
+            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#111216]/95 p-6 shadow-[0_1px_0_0_rgba(255,255,255,0.05)_inset,0_16px_40px_-20px_rgba(0,0,0,0.8)]">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-amber-400/40 to-transparent"
+                />
+                <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
+                    <div>
+                        <div className="flex items-center gap-2">
+                            <span className="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+                            <p className="text-xs font-semibold uppercase tracking-widest text-amber-400">
+                                {isToday ? `${getGreeting()}, ${firstName}` : selectedDate}
+                            </p>
+                        </div>
+                        <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-zinc-50 sm:text-3xl">
+                            {formatDisplayDate(selectedDate)}
+                        </h1>
+                        <p className="mt-1 text-xs text-zinc-400">
+                            {habitSummary
+                                ? `${habitSummary.completedToday}/${habitSummary.totalActive} habits done · ${todayTasks.filter((t) => t.completed).length}/${todayTasks.length} plan blocks completed`
+                                : "Your daily bento command center"}
                         </p>
                     </div>
-                    <h1 className="mt-1 text-2xl font-semibold tracking-tight text-zinc-50">
-                        {formatDisplayDate(selectedDate)}
-                    </h1>
-                </div>
 
-                <div className="flex items-center justify-between gap-4 sm:justify-end">
-                    <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#0b0c10] p-1">
-                        <button
-                            type="button"
-                            onClick={() =>
-                                void setSelectedDate(shiftDateString(selectedDate, -1))
-                            }
-                            aria-label="Previous day"
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/5 hover:text-zinc-100"
-                        >
-                            <ChevronLeft className="h-4 w-4" />
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() => void setSelectedDate(todayStr)}
-                            disabled={isToday}
-                            className="rounded-lg px-2.5 py-1 text-xs font-medium text-zinc-300 transition hover:bg-white/5 disabled:text-amber-400"
-                        >
-                            Today
-                        </button>
-                        <button
-                            type="button"
-                            onClick={() =>
-                                void setSelectedDate(shiftDateString(selectedDate, 1))
-                            }
-                            aria-label="Next day"
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/5 hover:text-zinc-100"
-                        >
-                            <ChevronRight className="h-4 w-4" />
-                        </button>
+                    <div className="flex items-center justify-between gap-4 sm:justify-end">
+                        <div className="flex items-center gap-1 rounded-xl border border-white/10 bg-[#0b0c10] p-1">
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    void setSelectedDate(shiftDateString(selectedDate, -1))
+                                }
+                                aria-label="Previous day"
+                                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 active:scale-95"
+                            >
+                                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => void setSelectedDate(todayStr)}
+                                disabled={isToday}
+                                className="h-9 cursor-pointer rounded-lg px-3 text-xs font-semibold text-zinc-300 transition hover:bg-white/[0.06] disabled:cursor-default disabled:text-amber-400"
+                            >
+                                Today
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    void setSelectedDate(shiftDateString(selectedDate, 1))
+                                }
+                                aria-label="Next day"
+                                className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-zinc-400 transition hover:bg-white/[0.06] hover:text-zinc-100 active:scale-95"
+                            >
+                                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                            </button>
+                        </div>
+
+                        <ProgressRing
+                            percentage={dailyLog?.completionScore ?? 0}
+                            size={74}
+                            strokeWidth={6}
+                            label="Daily completion score"
+                        />
                     </div>
-
-                    <ProgressRing
-                        percentage={dailyLog?.completionScore ?? 0}
-                        size={64}
-                        strokeWidth={5}
-                        label="Daily completion score"
-                    />
                 </div>
             </div>
 
             {error && (
-                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+                <div
+                    role="alert"
+                    className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+                >
                     {error}
                 </div>
             )}

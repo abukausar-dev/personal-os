@@ -32,6 +32,7 @@ export function OneLineCard({ value, onSave }: OneLineCardProps) {
         <BentoCard
             title="One Line a Day"
             subtitle="Capture today in one memorable sentence"
+            accent="amber"
             icon={<PenLine className="h-4 w-4 text-amber-400" />}
             headerRight={
                 <span className="text-[11px] text-zinc-500">

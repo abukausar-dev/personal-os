@@ -25,10 +25,10 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 - [x] **3C**: `mindMap` module (`/maps` React Flow nodes, edges, viewport)
 
 ## Phase 4 — Frontend Foundation (`client/`)
-- [ ] Scaffold Next.js (App Router, TS, Tailwind) with `pnpm`
-- [ ] Install Zustand, Recharts, `@dnd-kit/core`, `@xyflow/react`, `lucide-react`
-- [ ] Dark-mode design tokens + `BentoCard`, `ProgressRing`, UI primitives
-- [ ] `src/lib/api.ts`, `src/types/`, `useAuthStore`, `(auth)/` pages, `(dashboard)/layout.tsx`
+- [x] Scaffold Next.js (App Router, TS, Tailwind) with `pnpm`
+- [x] Install Zustand, Recharts, `@dnd-kit/core`, `@xyflow/react`, `lucide-react`
+- [x] Dark-mode design tokens + `BentoCard`, `ProgressRing`, UI primitives
+- [x] `src/lib/api.ts`, `src/types/`, `useAuthStore`, `(auth)/` pages, `(dashboard)/layout.tsx`
 
 ## Phase 5 — Frontend Views
 - [ ] **5A**: Today (`/`) — Trackers Bento (`ProgressRing`, Water, Sleep, Move, Reading, Energy, One Line)

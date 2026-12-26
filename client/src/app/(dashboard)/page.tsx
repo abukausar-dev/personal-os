@@ -5,10 +5,14 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProgressRing } from "@/components/ui/ProgressRing";
 import { ClearHeadCard } from "@/components/widgets/ClearHeadCard";
 import { EnergyCard } from "@/components/widgets/EnergyCard";
+import { HabitsCard } from "@/components/widgets/HabitsCard";
 import { MoveCard } from "@/components/widgets/MoveCard";
 import { OneLineCard } from "@/components/widgets/OneLineCard";
 import { ReadingCard } from "@/components/widgets/ReadingCard";
 import { SleepCard } from "@/components/widgets/SleepCard";
+import { StreaksCard } from "@/components/widgets/StreaksCard";
+import { TheListCard } from "@/components/widgets/TheListCard";
+import { TodayPlanCard } from "@/components/widgets/TodayPlanCard";
 import { WaterCard } from "@/components/widgets/WaterCard";
 import {
     formatDisplayDate,
@@ -24,11 +28,22 @@ export default function TodayPage() {
         selectedDate,
         dailyLog,
         sleepHistory,
+        habits,
+        habitSummary,
+        todayTasks,
+        listTasks,
         isLoading,
         error,
         setSelectedDate,
         fetchTodayData,
         patchDailyLog,
+        addHabit,
+        toggleHabit,
+        deleteHabit,
+        addTask,
+        toggleTask,
+        moveTaskToToday,
+        deleteTask,
     } = useTodayStore();
 
     useEffect(() => {
@@ -122,12 +137,13 @@ export default function TodayPage() {
                 </div>
             )}
 
-            {/* Trackers Bento Grid */}
+            {/* Complete 11-Widget Dark Bento Grid */}
             <div
                 className={`grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 transition-opacity duration-200 ${
                     isLoading && !dailyLog ? "opacity-60" : "opacity-100"
                 }`}
             >
+                {/* Row 1: Water (1) + Sleep 7-night chart (2) + Move (1) */}
                 <WaterCard
                     cups={dailyLog?.waterCups ?? 0}
                     goal={goals.waterCups}
@@ -150,6 +166,7 @@ export default function TodayPage() {
                     onChange={(moveMinutes) => void patchDailyLog({ moveMinutes })}
                 />
 
+                {/* Row 2: Reading (1) + Energy (2) + Streaks (1) */}
                 <ReadingCard
                     pages={dailyLog?.readingPages ?? 0}
                     goal={goals.readingPages}
@@ -163,6 +180,41 @@ export default function TodayPage() {
                     />
                 </div>
 
+                <StreaksCard summary={habitSummary} />
+
+                {/* Row 3: Today's Plan (2) + Habits (2) */}
+                <div className="md:col-span-2 lg:col-span-2">
+                    <TodayPlanCard
+                        tasks={todayTasks}
+                        onAdd={(title, timeLabel) =>
+                            void addTask({ title, bucket: "today", timeLabel })
+                        }
+                        onToggle={(task) => void toggleTask(task)}
+                        onDelete={(task) => void deleteTask(task)}
+                    />
+                </div>
+
+                <div className="md:col-span-2 lg:col-span-2">
+                    <HabitsCard
+                        habits={habits}
+                        summary={habitSummary}
+                        onAdd={(title) => void addHabit(title)}
+                        onToggle={(id) => void toggleHabit(id)}
+                        onDelete={(id) => void deleteHabit(id)}
+                    />
+                </div>
+
+                {/* Row 4: The List (2) + Clear Your Head (2) */}
+                <div className="md:col-span-2 lg:col-span-2">
+                    <TheListCard
+                        tasks={listTasks}
+                        onAdd={(title) => void addTask({ title, bucket: "list" })}
+                        onToggle={(task) => void toggleTask(task)}
+                        onMoveToToday={(task) => void moveTaskToToday(task)}
+                        onDelete={(task) => void deleteTask(task)}
+                    />
+                </div>
+
                 <div className="md:col-span-2 lg:col-span-2">
                     <ClearHeadCard
                         value={dailyLog?.brainDump ?? ""}
@@ -170,7 +222,8 @@ export default function TodayPage() {
                     />
                 </div>
 
-                <div className="md:col-span-2 lg:col-span-2">
+                {/* Row 5: One Line a Day (Full Width) */}
+                <div className="md:col-span-2 lg:col-span-4">
                     <OneLineCard
                         value={dailyLog?.oneLine ?? ""}
                         onSave={handleSaveOneLine}

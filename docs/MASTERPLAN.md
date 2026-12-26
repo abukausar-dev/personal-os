@@ -32,7 +32,7 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 
 ## Phase 5 — Frontend Views
 - [x] **5A**: Today (`/`) — Trackers Bento (`ProgressRing`, Water, Sleep, Move, Reading, Energy, Clear Your Head, One Line)
-- [ ] **5B**: Today (`/`) — Productivity Bento (Habits, Streaks, Today's Plan, The List, Clear Your Head)
+- [x] **5B**: Today (`/`) — Productivity Bento (Habits, Streaks, Today's Plan, The List)
 - [ ] **5C**: This Week (`/week`) — Drag-and-drop weekly time-blocking calendar
 - [ ] **5D**: 2027 (`/2027`) — Life Wheel radar chart + sliders + yearly contribution heatmap
 - [ ] **5E**: Maps (`/maps`) — Interactive `@xyflow/react` mind map

@@ -9,6 +9,7 @@ import { habitRoutes } from "./modules/habit/habit.route.js";
 import { taskRoutes } from "./modules/task/task.route.js";
 import { timeBlockRoutes } from "./modules/timeBlock/timeBlock.route.js";
 import { lifeWheelRoutes } from "./modules/lifeWheel/lifeWheel.route.js";
+import { mindMapRoutes } from "./modules/mindMap/mindMap.route.js";
 
 const app: Express = express();
 
@@ -35,6 +36,7 @@ app.use('/api/habits', habitRoutes);
 app.use('/api/tasks', taskRoutes);
 app.use('/api/time-blocks', timeBlockRoutes);
 app.use('/api/life-wheel', lifeWheelRoutes);
+app.use('/api/mind-maps', mindMapRoutes);
 
 // Global Error Handler (must be registered after all routes)
 app.use(errorHandler);

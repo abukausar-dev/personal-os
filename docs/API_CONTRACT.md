@@ -189,6 +189,45 @@ Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client request
 - `GET /api/life-wheel?year=2027` → `200 { success: true, data: LifeWheelDTO }` *(auto-seeds 8 default categories on first call)*
 - `PUT /api/life-wheel?year=2027` → Body: `{ categories: { key, label, score, notes? }[] }` (3..12 items) → `200 { success: true, message, data: LifeWheelDTO }`
 
+### Mind Maps — Interactive Graph (`/api/mind-maps`) *(Protected: `requireAuth`)*
+- `MindMapDTO` shape:
+  ```ts
+  interface MindMapNodeDTO {
+    id: string;
+    type: string; // "focusNode"
+    position: { x: number; y: number };
+    data: {
+      label: string;
+      notes: string;
+      accent: "amber" | "blue" | "emerald" | "violet" | "rose";
+      completed: boolean;
+    };
+  }
+
+  interface MindMapEdgeDTO {
+    id: string;
+    source: string;
+    target: string;
+    animated: boolean;
+  }
+
+  interface MindMapDTO {
+    id: string;
+    userId: string;
+    title: string;
+    nodes: MindMapNodeDTO[];
+    edges: MindMapEdgeDTO[];
+    viewport: { x: number; y: number; zoom: number };
+    createdAt: string;
+    updatedAt: string;
+  }
+  ```
+- `GET /api/mind-maps` → `200 { success: true, data: { id, title, nodeCount, edgeCount, createdAt, updatedAt }[] }` *(auto-seeds "2027 FOCUS" starter map if empty)*
+- `POST /api/mind-maps` → Body: `{ title, nodes?, edges?, viewport? }` → `201 { success: true, message, data: MindMapDTO }`
+- `GET /api/mind-maps/:id` → `200 { success: true, data: MindMapDTO }`
+- `PUT /api/mind-maps/:id` → Body: `{ title?, nodes?, edges?, viewport? }` → `200 { success: true, message, data: MindMapDTO }`
+- `DELETE /api/mind-maps/:id` → `200 { success: true, message, data: null }`
+
 ---
 
 ## Planned Endpoints (To Be Updated Per Phase)

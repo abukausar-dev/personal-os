@@ -166,6 +166,29 @@ Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client request
 - `PATCH /api/time-blocks/:id` → Body: `{ title?, date?, startMinutes?, durationMinutes?, category?, color?, completed?, taskId? }` → `200 { success: true, message, data: TimeBlockDTO }`
 - `DELETE /api/time-blocks/:id` → `200 { success: true, message, data: null }`
 
+### Life Wheel — 2027 Radar (`/api/life-wheel`) *(Protected: `requireAuth`)*
+- `LifeWheelDTO` shape:
+  ```ts
+  interface LifeWheelCategoryDTO {
+    key: string;   // e.g. "mind", "health", "career", "money", "family", "growth", "fun", "environment"
+    label: string;
+    score: number; // 1..10
+    notes: string;
+  }
+
+  interface LifeWheelDTO {
+    id: string;
+    userId: string;
+    year: number;
+    categories: LifeWheelCategoryDTO[];
+    averageScore: number;
+    createdAt: string;
+    updatedAt: string;
+  }
+  ```
+- `GET /api/life-wheel?year=2027` → `200 { success: true, data: LifeWheelDTO }` *(auto-seeds 8 default categories on first call)*
+- `PUT /api/life-wheel?year=2027` → Body: `{ categories: { key, label, score, notes? }[] }` (3..12 items) → `200 { success: true, message, data: LifeWheelDTO }`
+
 ---
 
 ## Planned Endpoints (To Be Updated Per Phase)

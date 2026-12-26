@@ -33,10 +33,10 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 ## Phase 5 — Frontend Views
 - [x] **5A**: Today (`/`) — Trackers Bento (`ProgressRing`, Water, Sleep, Move, Reading, Energy, Clear Your Head, One Line)
 - [x] **5B**: Today (`/`) — Productivity Bento (Habits, Streaks, Today's Plan, The List)
-- [ ] **5C**: This Week (`/week`) — Drag-and-drop weekly time-blocking calendar
-- [ ] **5D**: 2027 (`/2027`) — Life Wheel radar chart + sliders + yearly contribution heatmap
-- [ ] **5E**: Maps (`/maps`) — Interactive `@xyflow/react` mind map
+- [x] **5C**: This Week (`/week`) — Drag-and-drop weekly time-blocking calendar
+- [x] **5D**: 2027 (`/2027`) — Life Wheel radar chart + sliders + yearly contribution heatmap
+- [x] **5E**: Maps (`/maps`) — Interactive `@xyflow/react` mind map
 
 ## Phase 6 — Polish, QA & Deployment
-- [ ] Responsive pass, loading/empty/error states, full `pnpm build` checks
-- [ ] Deploy `client/` (Vercel) + `server/` (Render/Railway) + MongoDB Atlas production config
+- [x] Responsive pass, loading/empty/error states, full `pnpm build` checks
+- [x] Deployment documentation (`README.md`) for Vercel + Render/Railway + MongoDB Atlas

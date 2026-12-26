@@ -12,10 +12,10 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 ## Phase 1 — Authentication (`server/src/modules/auth/`)
 - [x] `auth` 4-file module (`User` model, register, login, logout, me)
 - [x] `src/middlewares/auth.ts` (`requireAuth` JWT cookie middleware)
-- [ ] Scope `dailyLog` by `userId` (`{ userId: 1, date: 1 }` unique index) — *next in Phase 2A*
+- [x] Scope `dailyLog` by `userId` (`{ userId: 1, date: 1 }` unique index)
 
 ## Phase 2 — Today View Backend Modules
-- [ ] **2A**: `dailyLog` enhancements (Zod validation, completion score, yearly heatmap endpoint)
+- [x] **2A**: `dailyLog` enhancements (Zod validation, `brainDump`, `completionScore`, 7-night history, yearly heatmap endpoint)
 - [ ] **2B**: `habit` module (CRUD, daily check-in toggle, streak calculator)
 - [ ] **2C**: `task` module (Today's Plan, The List, Clear Your Head)
 

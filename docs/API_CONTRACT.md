@@ -58,27 +58,34 @@ Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client request
 - `GET /api/auth/me` *(Protected: `requireAuth`)*
   - Returns current user → `200 { success: true, data: SafeUserDTO }`
 
-### Daily Log (`/api/daily-log`)
+### Daily Log (`/api/daily-log`) *(Protected: `requireAuth`)*
 - `GET /api/daily-log?date=YYYY-MM-DD`
-  - Returns (or auto-creates) the daily log for the given date (defaults to today).
+  - Returns (or auto-creates) the authenticated user's daily log for `date` (defaults to today).
   - Data shape:
     ```ts
     interface DailyLogDTO {
-      _id: string;
-      date: string;         // YYYY-MM-DD
-      waterCups: number;    // >= 0
-      sleepHours: number;   // 0..24
-      moveMinutes: number;  // >= 0
-      readingPages: number; // >= 0
-      energy: number;       // 1..5
-      oneLine: string;
+      id: string;
+      userId: string;
+      date: string;            // YYYY-MM-DD
+      waterCups: number;       // 0..50
+      sleepHours: number;      // 0..24
+      moveMinutes: number;     // 0..1440
+      readingPages: number;    // 0..2000
+      energy: number;          // 0 (unset) or 1..5
+      oneLine: string;         // max 500
+      brainDump: string;       // max 5000 ("Clear Your Head")
+      completionScore: number; // 0..100 computed from user dailyGoals
       createdAt: string;
       updatedAt: string;
     }
     ```
 - `PATCH /api/daily-log?date=YYYY-MM-DD`
-  - Body: `Partial<Pick<DailyLogDTO, 'waterCups' | 'sleepHours' | 'moveMinutes' | 'readingPages' | 'energy' | 'oneLine'>>`
+  - Body: `Partial<Pick<DailyLogDTO, 'waterCups' | 'sleepHours' | 'moveMinutes' | 'readingPages' | 'energy' | 'oneLine' | 'brainDump'>>` (at least 1 field required)
   - Returns updated `DailyLogDTO`.
+- `GET /api/daily-log/history?days=7&endDate=YYYY-MM-DD`
+  - Returns `{ days, endDate, averageSleepHours, entries: { date, sleepHours, waterCups, moveMinutes, readingPages, energy, completionScore }[] }` (powers the 7-night Sleep Card chart).
+- `GET /api/daily-log/heatmap?year=2027`
+  - Returns `{ year, entries: { date, score, level: 0 | 1 | 2 | 3 | 4 }[] }` (powers the 2027 Yearly Contribution Heatmap).
 
 ---
 

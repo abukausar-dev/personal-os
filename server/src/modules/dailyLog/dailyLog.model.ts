@@ -1,6 +1,7 @@
-import { Document, model, Schema } from 'mongoose';
+import { Document, model, Schema, Types } from "mongoose";
 
 export interface IDailyLog extends Document {
+    userId: Types.ObjectId;
     date: string;
     waterCups: number;
     sleepHours: number;
@@ -8,27 +9,83 @@ export interface IDailyLog extends Document {
     readingPages: number;
     energy: number;
     oneLine: string;
+    brainDump: string;
+    createdAt: Date;
+    updatedAt: Date;
 }
 
-// ২. Mongoose স্কিমা (ডাটাবেস ভ্যালিডেশনের জন্য)
+export interface DailyLogResponse {
+    id: string;
+    userId: string;
+    date: string;
+    waterCups: number;
+    sleepHours: number;
+    moveMinutes: number;
+    readingPages: number;
+    energy: number;
+    oneLine: string;
+    brainDump: string;
+    completionScore: number;
+    createdAt: Date;
+    updatedAt: Date;
+}
+
+export interface DailyLogHistoryItem {
+    date: string;
+    sleepHours: number;
+    waterCups: number;
+    moveMinutes: number;
+    readingPages: number;
+    energy: number;
+    completionScore: number;
+}
+
+export interface DailyLogHistoryResponse {
+    days: number;
+    endDate: string;
+    averageSleepHours: number;
+    entries: DailyLogHistoryItem[];
+}
+
+export type HeatmapLevel = 0 | 1 | 2 | 3 | 4;
+
+export interface HeatmapEntry {
+    date: string;
+    score: number;
+    level: HeatmapLevel;
+}
+
+export interface YearlyHeatmapResponse {
+    year: number;
+    entries: HeatmapEntry[];
+}
+
 const dailyLogSchema = new Schema<IDailyLog>(
     {
+        userId: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+            index: true,
+        },
         date: {
             type: String,
             required: true,
-            unique: true, // একই তারিখে দুটো আলাদা লগ যেন তৈরি না হয়
-            index: true,  // তারিখ দিয়ে দ্রুত সার্চ করার জন্য ইনডেক্স
+            index: true,
         },
-        waterCups: { type: Number, default: 0, min: 0 },
+        waterCups: { type: Number, default: 0, min: 0, max: 50 },
         sleepHours: { type: Number, default: 0, min: 0, max: 24 },
-        moveMinutes: { type: Number, default: 0, min: 0 },
-        readingPages: { type: Number, default: 0, min: 0 },
-        energy: { type: Number, default: 3, min: 1, max: 5 },
-        oneLine: { type: String, default: '', trim: true },
+        moveMinutes: { type: Number, default: 0, min: 0, max: 1440 },
+        readingPages: { type: Number, default: 0, min: 0, max: 2000 },
+        energy: { type: Number, default: 0, min: 0, max: 5 },
+        oneLine: { type: String, default: "", trim: true, maxlength: 500 },
+        brainDump: { type: String, default: "", maxlength: 5000 },
     },
     {
-        timestamps: true, // অটোমেটিক createdAt আর updatedAt যোগ করে
+        timestamps: true,
     }
 );
 
-export const DailyLog = model<IDailyLog>('DailyLog', dailyLogSchema);
+dailyLogSchema.index({ userId: 1, date: 1 }, { unique: true });
+
+export const DailyLog = model<IDailyLog>("DailyLog", dailyLogSchema);

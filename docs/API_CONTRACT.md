@@ -120,6 +120,29 @@ Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client request
 - `DELETE /api/habits/:id` → `200 { success: true, message, data: null }`
 - `POST /api/habits/:id/toggle` → Body: `{ date?: YYYY-MM-DD }` → `200 { success: true, message, data: { habit: HabitDTO, summary: HabitSummaryDTO } }`
 
+### Tasks — Today's Plan & The List (`/api/tasks`) *(Protected: `requireAuth`)*
+- `TaskDTO` shape:
+  ```ts
+  interface TaskDTO {
+    id: string;
+    userId: string;
+    title: string;
+    completed: boolean;
+    bucket: "today" | "list";
+    date: string | null; // YYYY-MM-DD for "today" bucket
+    timeLabel: string;   // optional e.g. "09:00"
+    priority: "low" | "medium" | "high";
+    order: number;
+    createdAt: string;
+    updatedAt: string;
+  }
+  ```
+- `GET /api/tasks?bucket=today|list&date=YYYY-MM-DD` → `200 { success: true, data: TaskDTO[] }`
+- `POST /api/tasks` → Body: `{ title, bucket?, date?, timeLabel?, priority?, order? }` → `201 { success: true, message, data: TaskDTO }`
+- `PATCH /api/tasks/reorder` → Body: `{ items: { id, order, bucket?, date? }[] }` → `200 { success: true, message, data: { modifiedCount } }`
+- `PATCH /api/tasks/:id` → Body: `{ title?, completed?, bucket?, date?, timeLabel?, priority?, order? }` → `200 { success: true, message, data: TaskDTO }`
+- `DELETE /api/tasks/:id` → `200 { success: true, message, data: null }`
+
 ---
 
 ## Planned Endpoints (To Be Updated Per Phase)

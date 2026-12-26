@@ -6,6 +6,7 @@ import { errorHandler } from "./middlewares/errorHandler.js";
 import { authRoutes } from "./modules/auth/auth.route.js";
 import { dailyLogRoutes } from "./modules/dailyLog/dailyLog.route.js";
 import { habitRoutes } from "./modules/habit/habit.route.js";
+import { taskRoutes } from "./modules/task/task.route.js";
 
 const app: Express = express();
 
@@ -29,6 +30,7 @@ app.get("/api/health", (_req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/daily-log', dailyLogRoutes);
 app.use('/api/habits', habitRoutes);
+app.use('/api/tasks', taskRoutes);
 
 // Global Error Handler (must be registered after all routes)
 app.use(errorHandler);

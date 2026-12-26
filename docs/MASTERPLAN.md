@@ -16,7 +16,7 @@ Living roadmap updated as each module ships. Follow `AGENTS.md`: **one module at
 
 ## Phase 2 — Today View Backend Modules
 - [x] **2A**: `dailyLog` enhancements (Zod validation, `brainDump`, `completionScore`, 7-night history, yearly heatmap endpoint)
-- [ ] **2B**: `habit` module (CRUD, daily check-in toggle, streak calculator)
+- [x] **2B**: `habit` module (CRUD, daily check-in toggle, streak calculator)
 - [ ] **2C**: `task` module (Today's Plan, The List, Clear Your Head)
 
 ## Phase 3 — Week, 2027 & Maps Backend Modules

@@ -87,6 +87,39 @@ Auth: HTTP-only cookie (`token`) with `credentials: "include"` on client request
 - `GET /api/daily-log/heatmap?year=2027`
   - Returns `{ year, entries: { date, score, level: 0 | 1 | 2 | 3 | 4 }[] }` (powers the 2027 Yearly Contribution Heatmap).
 
+### Habits & Streaks (`/api/habits`) *(Protected: `requireAuth`)*
+- `HabitDTO` shape:
+  ```ts
+  interface HabitDTO {
+    id: string;
+    userId: string;
+    title: string;
+    color: string;
+    icon: string;
+    order: number;
+    archived: boolean;
+    completedDates: string[]; // sorted YYYY-MM-DD
+    completedOnDate: boolean;
+    currentStreak: number;
+    longestStreak: number;
+    createdAt: string;
+    updatedAt: string;
+  }
+
+  interface HabitSummaryDTO {
+    date: string;
+    completedToday: number;
+    totalActive: number;
+    activeStreak: number;
+    longestStreak: number;
+  }
+  ```
+- `GET /api/habits?date=YYYY-MM-DD&includeArchived=false` → `200 { success: true, data: { habits: HabitDTO[], summary: HabitSummaryDTO } }`
+- `POST /api/habits` → Body: `{ title, color?, icon?, order? }` → `201 { success: true, message, data: HabitDTO }`
+- `PATCH /api/habits/:id` → Body: `{ title?, color?, icon?, order?, archived? }` → `200 { success: true, message, data: HabitDTO }`
+- `DELETE /api/habits/:id` → `200 { success: true, message, data: null }`
+- `POST /api/habits/:id/toggle` → Body: `{ date?: YYYY-MM-DD }` → `200 { success: true, message, data: { habit: HabitDTO, summary: HabitSummaryDTO } }`
+
 ---
 
 ## Planned Endpoints (To Be Updated Per Phase)
